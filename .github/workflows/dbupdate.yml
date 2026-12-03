@@ -12,8 +12,8 @@ jobs:
       - run: npm ci
       - run: npm run compile
       - run: npm run crawl
-      - run: npm i -g prisma
-      - run: prisma migrate reset --force
+      - run: npx prisma init
+      - run: npx prisma migrate reset --force
     env:
       DIRECT_URL: ${{ secrets.DIRECT_URL }}
       DATABASE_URL: ${{ secrets.DATABASE_URL }}
