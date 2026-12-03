@@ -5,10 +5,14 @@ import { writeFile } from "node:fs/promises";
 import { Worker } from "node:worker_threads";
 
 const philosopherUrlsLists = [
-  "https://en.wikipedia.org/wiki/List_of_philosophers_(A%E2%80%93C)",
-  "https://en.wikipedia.org/wiki/List_of_philosophers_(D%E2%80%93H)",
-  "https://en.wikipedia.org/wiki/List_of_philosophers_(I%E2%80%93Q)",
-  "https://en.wikipedia.org/wiki/List_of_philosophers_(R%E2%80%93Z)",
+  "https://en.wikipedia.org/wiki/List_of_philosophers_born_in_the_centuries_BC",
+  "https://en.wikipedia.org/wiki/List_of_philosophers_born_in_the_1st_through_10th_centuries",
+  "https://en.wikipedia.org/wiki/List_of_philosophers_born_in_the_11th_through_14th_centuries",
+  "https://en.wikipedia.org/wiki/List_of_philosophers_born_in_the_15th_and_16th_centuries",
+  "https://en.wikipedia.org/wiki/List_of_philosophers_born_in_the_17th_century",
+  "https://en.wikipedia.org/wiki/List_of_philosophers_born_in_the_18th_century",
+  "https://en.wikipedia.org/wiki/List_of_philosophers_born_in_the_19th_century",
+  "https://en.wikipedia.org/wiki/List_of_philosophers_born_in_the_20th_century",
 ];
 
 const { JSDOM } = jsdom;
@@ -21,24 +25,36 @@ async function collectLinks(url: string): Promise<string[]> {
     window: { document },
   } = await JSDOM.fromURL(url);
 
-  let links: string[] = [];
-  // first h2 before links begin
-  let next = document.querySelector("h2") as Element;
+  const links: string[] = [];
+  const headings = document.querySelectorAll(".mw-parser-output h2");
 
-  while (next && next.nextElementSibling) {
-    // end of list
-    if (next.id === "#toc") {
-      return links;
-    }
-    if (next.nodeName === "UL") {
-      const rowLinks = Array.from(next.querySelectorAll("li > a")).map(
-        (a) => (a as HTMLAnchorElement).href
-      );
+  for (const h2 of headings) {
+    // Support both modern (<h2 id="A">) and legacy (<span class="mw-headline" id="A">) Wikipedia markup
+    const sectionId = h2.id || h2.querySelector(".mw-headline")?.id || "";
 
-      links = [...links, ...rowLinks];
+    // Only collect from alphabetical A–Z sections (skips "Notes", "See also", etc.)
+    if (!/^[A-Z]$/.test(sectionId)) {
+      continue;
     }
-    next = next.nextElementSibling;
+
+    // Step out of the <div class="mw-heading mw-heading2"> wrapper if present
+    let next = (h2.closest(".mw-heading") ?? h2).nextElementSibling;
+
+    while (next && !next.matches(".mw-heading, h2")) {
+      if (next.nodeName === "UL") {
+        const rowLinks = Array.from(
+          next.querySelectorAll<HTMLAnchorElement>(
+            "li > a:first-of-type:not(.new)"
+          )
+        ).map((a) => a.href);
+
+        links.push(...rowLinks);
+      }
+      next = next.nextElementSibling;
+    }
   }
+
+  console.log(links);
   return links;
 }
 
