@@ -1,11 +1,16 @@
-import { PrismaClient } from "@prisma/client";
+import "dotenv/config";
+import { PrismaPg } from "@prisma/adapter-pg";
+import { PrismaClient } from "../generated/prisma/client.js";
 import { ServerResponse, IncomingMessage, createServer } from "http";
 import { quotesAPI } from "./api/quote.js";
 import { schoolsAPI } from "./api/school.js";
 import { philosophersAPI } from "./api/philosopher.js";
 import { serveStatic } from "./utils.js";
 
-const prisma = new PrismaClient();
+const adapter = new PrismaPg({
+  connectionString: process.env.DATABASE_URL,
+});
+const prisma = new PrismaClient({ adapter });
 export type PrismaType = typeof prisma;
 export type ResponseType = ServerResponse<IncomingMessage> & {
   req: IncomingMessage;
