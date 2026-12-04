@@ -15,11 +15,12 @@
     "node_modules",
     "dist",
     "prisma",
-    "src/generated"
+    "src/generated/*.js"
   ],
   "include": [
     "src/bridges/*",
     "src/crawlers/*",
-    "src/server/*"
+    "src/server/*",
+    "src/generated/prisma/**/*"
   ]
 }

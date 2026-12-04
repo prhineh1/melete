@@ -5,7 +5,7 @@
   "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "compile": "tsc",
+    "compile": "prisma generate && tsc",
     "watch": "tsc --watch",
     "crawl": "node dist/crawlers/index.js",
     "start": "node dist/server/index.js"
@@ -14,22 +14,22 @@
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "prisma": {
-    "seed": "node prisma/seed.js"
-  },
   "devDependencies": {
     "@types/jsdom": "^21.1.1",
-    "@types/node": "^18.16.0",
+    "@types/node": "^22.20.7",
+    "@types/pg": "^8.23.1",
     "jsdom": "^21.1.1",
-    "prisma": "^5.10.2",
-    "typescript": "^5.0.4"
+    "prisma": "^7.10.1",
+    "typescript": "^5.9.3"
   },
   "dependencies": {
-    "@prisma/client": "^5.10.2"
+    "@prisma/adapter-pg": "^7.10.1",
+    "@prisma/client": "^7.10.1",
+    "dotenv": "^18.0.10",
+    "pg": "^8.23.1"
   },
   "allowScripts": {
-    "prisma@5.10.2": true,
-    "@prisma/client@5.10.2": true,
-    "@prisma/engines@5.10.2": true
+    "prisma@7.10.1": true,
+    "@prisma/engines@7.10.1": true
   }
 }

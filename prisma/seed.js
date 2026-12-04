@@ -1,11 +1,11 @@
-import { PrismaClient } from '@prisma/client';
-const prisma = new PrismaClient({
-    datasources: {
-        db: {
-            url: process.env.DIRECT_URL
-        }
-    }
+import "dotenv/config";
+import { PrismaPg } from "@prisma/adapter-pg";
+import { PrismaClient } from "../dist/generated/prisma/client.js";
+
+const adapter = new PrismaPg({
+    connectionString: process.env.DIRECT_URL ?? process.env.DATABASE_URL,
 });
+const prisma = new PrismaClient({ adapter });
 
 const { philosopher } = await import("./seeds/philosopher.js");
 await prisma.philosopher.createMany({
@@ -41,3 +41,5 @@ const { philosopherSchool } = await import("./seeds/philosopherSchool.js");
 await prisma.philosopherSchool.createMany({
     data: philosopherSchool
 })
+
+await prisma.$disconnect();
