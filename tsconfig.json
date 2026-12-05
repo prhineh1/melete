@@ -14,13 +14,13 @@
   "exclude": [
     "node_modules",
     "dist",
-    "prisma",
-    "src/generated/*.js"
+    "prisma"
   ],
   "include": [
-    "src/bridges/*",
-    "src/crawlers/*",
-    "src/server/*",
+    "src/crawler/**/*",
+    "src/extractor/**/*",
+    "src/shared/**/*",
+    "src/server/**/*",
     "src/generated/prisma/**/*"
   ]
 }

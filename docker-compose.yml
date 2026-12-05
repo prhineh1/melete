@@ -11,6 +11,7 @@ services:
       - ./static:/app/static
       - ./src:/app/src
       - ./prisma/:/app/prisma/
+      - ./data:/app/data
     ports:
       - "8080:8080" # node server
       - "5555:5555" # prisma studio (npx prisma studio)

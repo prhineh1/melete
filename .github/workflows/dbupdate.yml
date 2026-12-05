@@ -12,7 +12,7 @@ jobs:
       - run: npm ci
       - run: npm run compile
       - run: npm run crawl
-      - run: npx prisma init
+      - run: npm run extract
       - run: npx prisma migrate reset --force
     env:
       DIRECT_URL: ${{ secrets.DIRECT_URL }}

@@ -7,7 +7,9 @@
     "test": "echo \"Error: no test specified\" && exit 1",
     "compile": "prisma generate && tsc",
     "watch": "tsc --watch",
-    "crawl": "node dist/crawlers/index.js",
+    "crawl": "node dist/crawler/index.js",
+    "extract": "node dist/extractor/index.js",
+    "pipeline": "npm run crawl && npm run extract",
     "start": "node dist/server/index.js"
   },
   "type": "module",
